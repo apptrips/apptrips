@@ -1,0 +1,29 @@
+{
+  "expo": {
+    "name": "apptrips-v01",
+    "slug": "snack-57241541-8df5-4ab9-b97d-bc93b2d7418d",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "ab7cfb70-0348-47d7-b410-382f79d7976b"
+      }
+    }
+  }
+}
