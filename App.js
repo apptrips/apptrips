@@ -5,6 +5,7 @@ import {
   StyleSheet, Alert, Switch
 } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { Ionicons } from "@expo/vector-icons";
 
 const STORE_KEY = "apptrips_saved_data_v2";
 
@@ -596,8 +597,46 @@ export default function App() {
   return (
     <View style={styles.container}>
       <View style={styles.header}>
-        <Text style={styles.logo}>Apptrips</Text>
-        <Text style={styles.muted}>Describe your desire.</Text>
+        <View style={styles.headerRow}>
+          <Pressable
+            onPress={() => setPage("home")}
+            accessibilityRole="button"
+            accessibilityLabel="Go to Discover"
+            style={styles.logoButton}
+          >
+            <Text style={styles.logo}>Apptrips</Text>
+            <Text style={styles.muted}>Describe your desire.</Text>
+          </Pressable>
+
+          <View style={styles.iconBar}>
+            {[
+              ["saved", "Saved", "ribbon"],
+              ["compare", "Compare", "swap-horizontal"],
+              ["settings", "Settings", "settings"]
+            ].map(([id, label, icon]) => {
+              const active = page === id;
+              return (
+                <Pressable
+                  key={id}
+                  onPress={() => setPage(active ? "home" : id)}
+                  accessibilityRole="button"
+                  accessibilityLabel={label}
+                  accessibilityState={{ selected: active }}
+                  style={[
+                    styles.iconButton,
+                    active && { backgroundColor: theme.accent }
+                  ]}
+                >
+                  <Ionicons
+                    name={active ? icon : `${icon}-outline`}
+                    size={22}
+                    color={theme.text}
+                  />
+                </Pressable>
+              );
+            })}
+          </View>
+        </View>
       </View>
 
       <ScrollView style={styles.scroll} contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
@@ -606,26 +645,6 @@ export default function App() {
         {page === "compare" && comparePage()}
         {page === "settings" && settingsPage()}
       </ScrollView>
-
-      <View style={styles.nav}>
-        {[
-          ["home", "Discover"],
-          ["saved", "Saved"],
-          ["compare", "Compare"],
-          ["settings", "Settings"]
-        ].map(([id, label]) => (
-          <Pressable
-            key={id}
-            onPress={() => setPage(id)}
-            style={[
-              styles.navButton,
-              page === id && { backgroundColor: theme.accent }
-            ]}
-          >
-            <Text style={styles.navText}>{label}</Text>
-          </Pressable>
-        ))}
-      </View>
     </View>
   );
 }
@@ -654,9 +673,10 @@ function makeStyles(theme, fontSize) {
     appName: { color: theme.text, fontSize: 17, fontWeight: "800" },
     description: { color: theme.muted, fontSize: fontSize - 1, lineHeight: 19, marginTop: 12 },
     historyItem: { backgroundColor: theme.card, padding: 13, borderRadius: 9, marginTop: 7 },
-    nav: { flexDirection: "row", justifyContent: "space-around", backgroundColor: theme.card, paddingVertical: 10, paddingBottom: 22 },
-    navButton: { paddingVertical: 10, paddingHorizontal: 12, borderRadius: 9 },
-    navText: { color: theme.text, fontSize: 12, fontWeight: "700" },
+    headerRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 12 },
+    logoButton: { flexShrink: 1 },
+    iconBar: { flexDirection: "row", alignItems: "center", gap: 6 },
+    iconButton: { width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center" },
     settingRow: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", backgroundColor: theme.card, padding: 12, borderRadius: 10, marginTop: 8, gap: 8 },
     presetCircle: { width: 25, height: 25, borderRadius: 15 },
     filterGrid: { flexDirection: "row", flexWrap: "wrap", gap: 8, marginTop: 10 },
