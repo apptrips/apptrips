@@ -2,12 +2,15 @@
   "license": "0BSD",
   "main": "index.js",
   "dependencies": {
+    "@expo/metro-runtime": "~56.0.21",
+    "@expo/vector-icons": "^15.0.2",
     "expo": "~56.0.24",
     "expo-status-bar": "~56.0.4",
     "react": "19.2.3",
+    "react-dom": "19.2.3",
     "react-native": "0.85.3",
-    "@expo/vector-icons": "^15.0.2",
-    "react-native-paper": "4.9.2"
+    "react-native-paper": "4.9.2",
+    "react-native-web": "^0.21.2"
   },
   "scripts": {
     "start": "expo start",
